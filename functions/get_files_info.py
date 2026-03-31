@@ -10,10 +10,12 @@ def get_files_info(working_directory, directory="."):
         if not os.path.isdir(target_dir):
             raise Exception(f'"{target_dir}" is not a directory')
         contents = os.listdir(target_dir)
+        results = []
         for content in contents:
             size = os.path.getsize(target_dir + "/" + content)
             is_dir = os.path.isdir(target_dir + "/" + content)
-            print(f"{content}: file sizes={size}, is_dir={is_dir}")
+            results.append(f"{content}: file sizes={size}, is_dir={is_dir}")
+        return results
     except Exception as e:
         print(f"Error: {e}")
     
